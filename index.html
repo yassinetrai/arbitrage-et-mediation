@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbitrage &amp; Médiation — Master Droit des Affaires (Maroc | Loi 95-17)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-brand">
+        <div class="brand-badge">⚖️</div>
+        <div class="brand-text">
+          <h1>Arbitrage &amp; Médiation</h1>
+          <span>Master Droit des Affaires • Maroc</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Fermer le menu">✕</button>
+      </div>
+
+      <div class="progress-widget">
+        <div class="progress-header">
+          <span>Progression globale</span>
+          <strong id="globalProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="globalProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="modulesDoneCount">0/6 modules validés</span>
+          <span id="avgScoreDisplay">Score : —</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-section-label">Espace d'étude</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span>Tableau de bord</span>
+        </button>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">🎯</span>
+          <span>Simulateur d'Examen</span>
+        </button>
+        <button class="nav-item" data-view="comparison">
+          <span class="nav-icon">⚖️</span>
+          <span>Loi 08-05 vs Loi 95-17</span>
+        </button>
+        <button class="nav-item" data-view="glossary">
+          <span class="nav-icon">📖</span>
+          <span>Glossaire FR / الدارجة</span>
+        </button>
+
+        <div class="nav-section-label">Modules Scientifiques</div>
+        <div id="moduleNavList" class="module-nav-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="law-pill">Dahir n° 1-22-34 • Loi 95-17</div>
+        <button id="resetProgressBtn" class="reset-btn" title="Réinitialiser la progression">
+          ↺ Réinitialiser
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Ouvrir le menu">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Rechercher un article, concept, مثال ou الدارجة..."
+              aria-label="Rechercher dans le cours"
+            />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="darijaQuickToggle" class="pill-btn" title="Afficher/Masquer les encadrés Darija en priorité">
+            🇲🇦 Mode الدارجة
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" title="Changer le thème (Sombre / Clair)" aria-label="Changer le thème">
+            ☀️
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content">
+        <!-- Dynamic views rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Search Results Modal / Dropdown -->
+  <div id="searchModal" class="search-modal hidden" role="dialog" aria-label="Résultats de recherche">
+    <div class="search-modal-card">
+      <div class="search-modal-header">
+        <strong>Résultats de recherche</strong>
+        <button id="closeSearchModal" class="icon-btn">✕</button>
+      </div>
+      <div id="searchResultsList" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
